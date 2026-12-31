@@ -7,7 +7,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1903</WarningsNotAsErrors> <!-- transitive System.Security.Cryptography.Xml 8.0.2 vuln; fix in separate PR -->
-    <Version>0.7.0</Version>
+    <Version>0.7.1</Version>
     <Company>Brian Lehnen</Company>
     <Copyright>Copyright © Brian Lehnen 2019-2026</Copyright>
     <Product>DotNetWorkQueue.TaskScheduling.Distributed.TaskScheduler</Product>
@@ -34,9 +34,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="DotNetWorkQueue" Version="0.18.0" />
+    <PackageReference Include="DotNetWorkQueue" Version="0.18.1" />
     <PackageReference Include="NetMQ" Version="4.0.4.5" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404" PrivateAssets="All" />
+    <!-- NetMQ 4.0.4.5 asks for 10.0.13, which brings a vulnerable Microsoft.Bcl.Cryptography on net8.0 (GHSA-jhxf-6qff-p2jg). Drop this pin when NetMQ requires 10.0.16 or later. -->
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.405" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>

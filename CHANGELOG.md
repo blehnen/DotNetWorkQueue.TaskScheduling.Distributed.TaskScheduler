@@ -1,5 +1,10 @@
 # Changelog
 
+### 0.7.1 2026-12-31
+
+* Security: require `System.Security.Cryptography.Xml` 10.0.16. The version NetMQ asks for brings in a `Microsoft.Bcl.Cryptography` with a high severity vulnerability on net8.0 (GHSA-jhxf-6qff-p2jg)
+* Bump `DotNetWorkQueue` dependency from 0.18.0 to 0.18.1, which updates its own packages for security fixes. See its [changelog](https://github.com/blehnen/DotNetWorkQueue/blob/master/CHANGELOG.md)
+
 ### 0.7.0 2026-11-19
 
 * Bump `DotNetWorkQueue` dependency from 0.17.0 to 0.18.0. 0.18.0 has its own behavior changes, for example on async consumers retry rules now match the handler's own exception type. See its [changelog](https://github.com/blehnen/DotNetWorkQueue/blob/master/CHANGELOG.md)
